@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tiny Tasks</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app">
+    <header class="app-header">
+      <h1>Tiny Tasks</h1>
+      <p class="subtitle">A small to-do app — your tasks are saved in this browser.</p>
+    </header>
+
+    <form id="new-task-form" autocomplete="off">
+      <input
+        id="new-task-input"
+        type="text"
+        placeholder="What needs doing?"
+        aria-label="New task"
+        maxlength="200"
+        required
+      />
+      <button type="submit">Add</button>
+    </form>
+
+    <section class="toolbar" aria-label="Filters">
+      <div class="filters" role="group">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="active">Active</button>
+        <button class="filter-btn" data-filter="done">Done</button>
+      </div>
+      <span id="task-count" aria-live="polite"></span>
+    </section>
+
+    <ul id="task-list" aria-label="Task list"></ul>
+
+    <p id="empty-state" hidden>Nothing here yet — add your first task above.</p>
+
+    <footer class="app-footer">
+      <button id="clear-done" type="button" hidden>Clear completed</button>
+    </footer>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
